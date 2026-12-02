@@ -29,7 +29,12 @@ internal object ResumptionReceiver {
             return // The app removed the receiver from its manifest.
         }
         val wanted = stateToWrite(current, hasResumptionItem) ?: return
-        packageManager.setComponentEnabledSetting(component, wanted, PackageManager.DONT_KILL_APP)
+        try {
+            packageManager.setComponentEnabledSetting(component, wanted, PackageManager.DONT_KILL_APP)
+        } catch (_: IllegalArgumentException) {
+            // The setter validates against the merged manifest and can throw even when the getter
+            // succeeded, for example when the app removed the receiver with tools:node="remove".
+        }
     }
 
     /** The enabled state to write, or null when [current] already matches. */
