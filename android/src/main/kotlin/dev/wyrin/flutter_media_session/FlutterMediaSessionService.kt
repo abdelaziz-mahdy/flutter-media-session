@@ -552,9 +552,7 @@ class FlutterMediaSessionService : MediaLibraryService() {
             it.release()
             mediaSession = null
         }
-        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.R) {
-            MediaButtonRoutingCompat.onSessionDestroy()
-        }
+        MediaButtonRoutingCompat.onSessionDestroy()
         super.onDestroy()
     }
 
@@ -582,6 +580,8 @@ class FlutterMediaSessionService : MediaLibraryService() {
 
         if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.R) {
             MediaButtonRoutingCompat.teardownLegacyRouting(mediaSession)
+        } else {
+            MediaButtonRoutingCompat.onSessionDestroy()
         }
         try {
             (getSystemService(Context.NOTIFICATION_SERVICE) as? android.app.NotificationManager)?.cancelAll()
@@ -1192,6 +1192,9 @@ class FlutterMediaSessionService : MediaLibraryService() {
             invalidateState()
 
             // Manage AudioBecomingNoisy receiver based on playback state
+            if (isPlaying) {
+                MediaButtonRoutingCompat.ensureAudioPlaybackRegistration()
+            }
             if (isPlaying && !isReceiverRegistered) {
                 registerReceiver(noisyReceiver, android.content.IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY))
                 isReceiverRegistered = true

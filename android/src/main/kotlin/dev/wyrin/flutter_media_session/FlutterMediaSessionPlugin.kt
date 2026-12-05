@@ -90,6 +90,7 @@ class FlutterMediaSessionPlugin: FlutterPlugin, MethodCallHandler, ActivityAware
             "activate" -> {
                 val service = FlutterMediaSessionService.instance
                 if (service != null) {
+                    MediaButtonRoutingCompat.ensureAudioPlaybackRegistration()
                     syncPendingData()
                     result.success(null)
                 } else {
@@ -412,6 +413,7 @@ class FlutterMediaSessionPlugin: FlutterPlugin, MethodCallHandler, ActivityAware
      * Called when the MediaSessionService has finished creating and is ready.
      */
     fun onServiceCreated() {
+        MediaButtonRoutingCompat.ensureAudioPlaybackRegistration()
         syncPendingData()
         pendingActivateResult?.success(null)
         pendingActivateResult = null

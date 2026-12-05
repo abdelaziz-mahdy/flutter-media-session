@@ -15,7 +15,7 @@ import android.content.pm.PackageManager
  * it when the session is built, so a change applies from the next session.
  */
 internal object ResumptionReceiver {
-    const val CLASS_NAME = "androidx.media3.session.MediaButtonReceiver"
+    const val CLASS_NAME = "dev.wyrin.flutter_media_session.MediaButtonReceiver"
 
     fun sync(context: Context) {
         sync(context.packageManager, context.packageName, MediaLibraryPrefs.hasResumptionItem(context))
